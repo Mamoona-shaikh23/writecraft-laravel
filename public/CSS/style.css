@@ -1,0 +1,1839 @@
+/*
+|--------------------------------------------------------------------------
+| WriteCraft Calligraphy Styles
+|--------------------------------------------------------------------------
+| This file contains all the necessary styles for the e-commerce layout,
+| utilizing CSS variables for color management.
+*/
+:root {
+    --primary-color:var(--gray-700); /* Dark Navy Blue */
+    --secondary-color:var(--gray-500); /* Teal Accent */
+    --text-color-dark:var(--gray-400);
+    --text-color-light: #fff;
+    --bg-color-light: #f8f9fa; /* Very Light Gray/Off-White for Body */
+    --bg-color-secondary: #fff; /* White for Card/Sections */
+    --navbar-height: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Base style for single page application structure */
+.page { 
+    display: none; 
+} 
+.page.active {
+    display: block; /* Only the active page is shown */
+}
+
+/* Color Variables (Tailwind-like) */
+:root {
+    --amber-50: #fff8e1;
+    --amber-100: #ffecb3;
+    --amber-200: #ffe082;
+    --amber-300: #ffd54f;
+    --amber-400: #ffca28;
+    --amber-500: #ffc107;
+    --amber-600:var(--gray-700); /* Primary Accent Color */
+    --amber-700:var(--gray-600);
+    --amber-800:var(--gray-400);
+    --amber-900:var(--gray-500);
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827; /* Dark Background Color */
+    --white: #ffffff;
+    --black: #000000;
+}
+
+body {
+    background-color: var(--gray-50); /* Light background for main content */
+    color: var(--gray-800);
+    min-height: 100vh; /* Make sure footer sticks to the bottom */
+    display: flex;
+    flex-direction: column;
+}
+
+#main-content {
+    flex-grow: 1; /* Allows main content to take up available space */
+}
+
+/*
+|--------------------------------------------------------------------------
+| Navigation (Header)
+|--------------------------------------------------------------------------
+*/
+.navbar {
+    background-color: var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* This centers items vertically for the new height */
+    height: var(--navbar-height);
+}
+
+/* --- Logo Styling --- */
+
+.logo {
+    color: var(--text-color-light);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* --- Desktop Navigation Links --- */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px; 
+}
+
+.nav-link {
+    color: var(--text-color-light);
+    text-decoration: none;
+    padding: 5px 0;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--secondary-color); 
+}
+
+/* Underline effect for active/hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--secondary-color); 
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+/* --- Cart Icon and Count --- */
+
+.cart-icon {
+    color: var(--text-color-light);
+    text-decoration: none;
+    position: relative;
+    font-size: 1.25rem;
+    margin-left: 10px;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+.cart-icon:hover {
+    color: var(--secondary-color);
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: #e53935;
+    color: var(--text-color-light);
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 5px;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* --- Mobile Menu Button (Hidden on Desktop) --- */
+
+.mobile-menu-btn {
+    display: none; 
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+}
+
+/* --- Mobile Menu Drawer --- */
+
+.mobile-menu {
+    background-color: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    /* Ensure the mobile menu starts exactly below the new taller navbar */
+    top: var(--navbar-height); 
+    left: 0;
+    width: 100%;
+}
+
+.mobile-menu-content {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 20px;
+}
+
+.mobile-menu .nav-link {
+    color: var(--bg-color-light);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+}
+
+.mobile-menu .nav-link:last-child {
+    border-bottom: none;
+}
+
+.mobile-menu .nav-link:hover {
+    color: var(--secondary-color);
+}
+
+.mobile-menu .nav-link i {
+    margin-right: 8px;
+}
+
+/* Laravel-specific Badge Styling for Mobile Cart */
+.mobile-menu .badge {
+    background-color: #e53935 !important;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 50rem;
+    font-size: 0.8rem;
+    margin-left: auto;
+}
+
+/* --- Responsive Media Query --- */
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; 
+    }
+
+    .mobile-menu-btn {
+        display: block; 
+    }
+
+    .navbar-content {
+        padding-right: 10px; 
+    }
+}
+/*
+|--------------------------------------------------------------------------
+| General Layout Elements
+|--------------------------------------------------------------------------
+*/
+
+.section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--gray-800);
+}
+
+.btn {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    width: 100%;
+    text-decoration: none; /* In case anchor tags are used as buttons */
+}
+
+.btn-primary {
+    background-color: var(--amber-600);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--amber-700);
+    transform: scale(1.01); /* Subtle hover effect */
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    color: var(--amber-600);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s ease;
+    width: fit-content;
+}
+
+.back-button:hover {
+    color: var(--amber-700);
+}
+
+.back-button i {
+    margin-right: 0.5rem;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Home Page (Hero & Featured Products)
+|--------------------------------------------------------------------------
+*/
+
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1e2a38; /* dark bluish-gray */
+    color: #e0e0e0; /* light text */
+}
+
+/* Hero Section */
+.hero {
+    background: #273447; /* slightly lighter dark-blue */
+    padding: 80px 20px;
+    text-align: center;
+    color: #ffffff;
+    border-bottom: 2px solid #3a4a5b; /* subtle separation */
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #c0c0c0;
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    margin: 40px 0 20px;
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+/* Products Grid */
+.home-products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 0 20px 40px;
+}
+
+.home-product-card {
+    background: #324156; /* card background: dark slate */
+    border: 1px solid #3f5163; /* border slightly lighter than card */
+    border-radius: 8px;
+    overflow: hidden;
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.home-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+}
+
+.home-product-image {
+    width: 100%;
+    height: auto;
+    filter: brightness(0.95);
+}
+
+.home-product-title {
+    font-size: 1.2rem;
+    margin: 15px 0 10px;
+    color: #ffffff;
+}
+
+.home-product-price {
+    font-size: 1rem;
+    color: #ffab40; /* warm accent color for dark blue background */
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* Responsive Design */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .home-product-card {
+        width: 45%;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .home-product-card {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 60px 10px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero p {
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        margin: 30px 0 15px;
+    }
+}
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Category/Product Card Styles
+|--------------------------------------------------------------------------
+*/
+
+.product-card {
+    background-color: var(--white);
+    border-radius: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-content {
+    padding: 1.5rem;
+}
+
+.product-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.product-card:hover .product-title {
+    color: var(--amber-600);
+}
+
+.product-description {
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    /* Truncate text to 2 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--amber-600);
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.stars i {
+    color: #fbbf24; /* Tailwind yellow-400 */
+    font-size: 1rem;
+}
+
+.product-rating-text {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    margin-left: 0.25rem;
+}
+/* Single Product Page */
+
+/* --- Single Product Page Styles --- */
+
+.single-product {
+    padding: 40px 0;
+}
+
+/* Update the main product title styling */
+.product-title-global {
+    font-size: 2.5rem;
+    color: var(--primary-color); 
+    text-align: center; /* Center the main product title */
+    margin-bottom: 30px;
+}
+
+/* Ensure the two columns align their tops */
+.product-details-container {
+    display: flex; 
+    gap: 40px; 
+    margin-bottom: 50px;
+    flex-wrap: wrap; 
+    /* THIS IS THE KEY: Align items to the START of the container */
+    align-items: flex-start; 
+}
+/* --- LEFT COLUMN: Image --- */
+.product-info-col {
+    flex: 1 1 40%; 
+    max-width: 450px; /* Limits the image size on large screens */
+}
+
+.product-title {
+    font-size: 2.5rem;
+    color: var(--primary-color); /* Teal highlight */
+    margin-bottom: 20px;
+}
+
+.product-image-large {
+    width: 100%;
+    height: auto;
+    max-width: 100%; /* Ensures it scales down within its container */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- RIGHT COLUMN: Details and Buttons --- */
+.product-action-col {
+    flex: 1 1 50%; /* Ensures this column takes up the rest of the space */
+    padding: 20px;
+    background-color: var(--bg-color-secondary);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.product-price {
+    font-size: 1.8rem;
+    color: var(--text-color-dark) !important; /* Ensure visibility */
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.product-price span {
+    color: var(--secondary-color); /* Coral/Red for the actual price number */
+    font-weight: bold;
+    font-size: 2.2rem;
+    margin-left: 10px;
+}
+
+.product-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: var(--text-color-dark) !important; /* Ensure visibility */
+}
+
+/* --- Action Buttons --- */
+.add-to-cart-form {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.add-to-cart-btn,
+.checkout-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    text-decoration: none;
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary-color); /* Teal */
+    color: var(--text-color-dark);
+    margin-bottom: 10px;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #00695c; 
+}
+
+.checkout-btn {
+    background-color: var(--secondary-color); /* Coral/Red */
+    color: var(--text-color-dark);
+}
+
+.checkout-btn:hover {
+    background-color: #c62828; 
+}
+
+
+/* --- Review Section Styling --- */
+/* --- Review Section Styling --- */
+
+.product-reviews-section {
+    padding: 30px 20px;
+    background-color: var(--bg-color-secondary); /* Dark Card Background */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    margin-top: 30px;
+}
+
+.reviews-title {
+    font-size: 1.8rem;
+    color: var(--text-color-dark) !important; /* Ensure Header is WHITE/Light */
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+/* --- Review Submission Form Container --- */
+.review-submission-form-container {
+    padding: 20px;
+    background-color: #333d4e; /* Slightly darker than the section for visual separation */
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.review-submission-form-container h4 {
+    color: var(--primary-color); /* Teal heading for 'Write a Review' */
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* --- Form Elements (Inputs and Labels) --- */
+.form-group {
+    margin-bottom: 15px;
+}
+/* --- Review Form Container H4 Title --- */
+.review-submission-form-container h4 {
+    /* "Write a Review" should be visible */
+    color: var(--primary-color) !important; /* Teal/Accent color */
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* --- Labels: "Your Name" and "Your Review" --- */
+.form-group label {
+    display: block;
+    font-weight: 500;
+    /* ENSURE TEXT IS LIGHT/WHITE */
+    color: var(--text-color-dark) !important; 
+    margin-bottom: 5px;
+}
+
+/* --- Input Fields: Text Box and Textarea --- */
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #49546a;
+    border-radius: 4px;
+    
+    /* Make the background DARK */
+    background-color: #2c3444 !important; 
+    
+    /* Make the text color LIGHT/WHITE */
+    color: var(--text-color-dark) !important; 
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* --- Placeholder Text (If used) --- */
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: rgba(248, 249, 250, 0.5) !important;
+}.form-textarea {
+    resize: vertical;
+}
+
+.review-submit-btn {
+    background-color: var(--secondary-color); /* Coral submit button */
+    color: var(--text-color-dark); /* Button Text: WHITE/Light */
+    padding: 10px 25px;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.review-submit-btn:hover {
+    background-color: #c62828;
+}
+
+.review-divider {
+    border: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 25px 0;
+}
+
+/* --- Existing Reviews List --- */
+
+.no-reviews {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7); /* Slightly muted white for less emphasis */
+    text-align: center;
+    padding: 20px 0;
+}
+
+.review-item {
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-user {
+    font-weight: bold;
+    color: var(--primary-color); /* Teal for User Name */
+    font-size: 1.1rem;
+}
+
+.review-comment {
+    color: var(--text-color-dark); /* Comment Text: WHITE/Light */
+    margin-bottom: 5px;
+}
+
+.review-date {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6); /* Muted white for the date */
+    display: block;
+    text-align: right;
+}
+/* --- Mobile Responsiveness (Stacks content) --- */
+@media (max-width: 768px) {
+    .product-details-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .product-info-col,
+    .product-action-col {
+        min-width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .product-action-col {
+        padding: 20px; /* Re-add padding inside the action box */
+    }
+
+    .product-title {
+        text-align: center;
+        margin-top: 10px;
+    }
+}/* Responsive */
+@media (max-width: 992px) {
+    .single-product-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .form-group-inline input {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .single-product-details h1 {
+        font-size: 1.5rem;
+    }
+
+    .product-price {
+        font-size: 1.25rem;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Cart Page
+|--------------------------------------------------------------------------
+*/
+/* --- Cart Page Specific Styles --- */
+
+.cart-section {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+#cart-container {
+    background-color: var(--bg-color-secondary);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Empty Cart Alert */
+.alert.alert-info {
+    text-align: center;
+    padding: 30px;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    background-color:#6b7280; /* Lightest indigo background */
+    border-radius: 8px;
+    border: 1px solid var(--primary-color);
+}
+
+/* --- Table Styles (Desktop) --- */
+/* --- Cart Page Specific Styles --- */
+
+/* ... (other styles) ... */
+
+/* --- Table Styles (Desktop) --- */
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead tr {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.table th,
+.table td {
+    /* DECREASED PADDING: Changed from 15px to 10px */
+    padding: 5px; 
+    text-align: left;
+    border-right: 1px solid #eee;
+}
+
+.table th:last-child,
+.table td:last-child {
+    border-right: none;
+}
+
+/* ... (rest of the table styles remain the same) ... */
+
+/* --- Responsive Table (Mobile View) Adjustments --- */
+
+@media (max-width: 768px) {
+    /* ... (other mobile styles) ... */
+    
+    .table td {
+        display: block;
+        text-align: right !important;
+        border-bottom: 1px dotted #ccc;
+        /* DECREASED PADDING: Changed from 10px to 8px for a slightly tighter mobile card */
+        padding: 8px; 
+        border-right: none !important;
+    }
+    
+    /* ... (rest of the mobile styles remain the same) ... */
+}/* --- Cart Page Specific Styles --- */
+
+/* ... (previous cart styles) ... */
+
+/* Product Name in Cart Table */
+.table td:first-child { /* Targets the first <td> in each row (Product Name) */
+    color: var(--text-color-dark); /* Use your defined dark gray variable */
+    font-weight: 500; /* Make it slightly bolder for prominence */
+    font-size: 1.05rem; /* Slightly larger for readability */
+    vertical-align: middle; /* Center vertically if row height varies */
+    padding-left: 20px; /* Give it a bit more space from the left edge */
+}
+
+/* Also ensure other text within the table is readable */
+.table td {
+    color: var(--text-color-dark); /* Apply dark text to all table cells by default */
+}
+
+
+/* --- Responsive Table (Mobile View) Adjustments --- */
+@media (max-width: 768px) {
+    /* ... (previous mobile table styles) ... */
+
+    /* Ensure product name is also visible on mobile */
+    .table td:first-child {
+        text-align: left !important; /* Product name should be left-aligned on mobile */
+        padding-left: 10px; /* Adjust padding for mobile view */
+    }
+
+    /* Ensure the content of the table cells is readable on mobile */
+    .table td {
+        color: var(--text-color-dark); /* Explicitly set for mobile too */
+    }
+
+    /* The data-label (e.g., "Product:", "Price:") should also be dark for contrast */
+    .table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: bold;
+        color: var(--primary-color); /* Primary color for labels for good contrast */
+        text-transform: uppercase;
+        margin-right: 10px;
+    }
+}
+
+.table th:last-child,
+.table td:last-child {
+    border-right: none;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* --- Specific Column Styling for Spacing and Alignment --- */
+
+.table th:nth-child(2), /* Price */
+.table td:nth-child(2),
+.table th:nth-child(3), /* Quantity */
+.table td:nth-child(3),
+.table th:nth-child(4), /* Subtotal */
+.table td:nth-child(4) {
+    /* Narrower columns and center text for numeric data */
+    width: 120px;
+    text-align: center;
+}
+
+.table th:nth-child(5), /* Action */
+.table td:nth-child(5) {
+    width: 150px;
+    text-align: center;
+}
+
+/* Quantity Input Styling */
+.form-control-sm {
+    display: inline-block;
+    height: 35px;
+    padding: 4px 8px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* --- Total/Checkout Section --- */
+
+.d-flex {
+    display: flex;
+}
+.justify-content-end {
+    justify-content: flex-end;
+}
+.align-items-center {
+    align-items: center;
+}
+.mt-4 {
+    margin-top: 1.5rem;
+}
+.p-3 {
+    padding: 1rem;
+}
+.bg-light {
+    background-color: #f8f8f8 !important; /* Light background for the total box */
+}
+.rounded {
+    border-radius: 8px;
+}
+.shadow-sm {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.me-4 {
+    margin-right: 1.5rem;
+}
+.ms-4 {
+    margin-left: 1.5rem;
+}
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.text-success {
+    color: var(--secondary-color) !important; /* Use Teal for the total */
+}
+
+.fw-bolder {
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+/* Checkout Button */
+.btn-success {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--text-color-light);
+    transition: background-color 0.3s;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+}
+
+.btn-success:hover {
+    background-color: #00695c; /* Darker teal on hover */
+    border-color: #00695c;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: var(--text-color-light);
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+}
+
+/* --- Responsive Table (Mobile View) --- */
+
+@media (max-width: 768px) {
+    .table {
+        border: none;
+        border-radius: 0;
+    }
+    
+    .table thead {
+        /* Hide table headers (but not display: none;, or accessibility suffers) */
+        position: absolute;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        width: 1px;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+    }
+
+    .table tr {
+        display: block;
+        margin-bottom: 0.8rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: var(--bg-color-secondary);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .table td {
+        display: block;
+        text-align: right !important;
+        border-bottom: 1px dotted #ccc;
+        padding: 10px;
+        border-right: none !important;
+    }
+    
+    /* Use the data-label attribute for visual cues on mobile */
+    .table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: bold;
+        color: var(--primary-color);
+        text-transform: uppercase;
+        margin-right: 10px;
+    }
+
+    /* Total Row on Mobile */
+    .d-flex.justify-content-end {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .d-flex.justify-content-end h4,
+    .d-flex.justify-content-end a {
+        text-align: center;
+        margin-bottom: 10px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .fw-bolder {
+        margin-bottom: 20px !important;
+    }
+    
+    .btn-lg {
+        width: 100%;
+        font-size: 1rem;
+    }
+}
+/*
+|--------------------------------------------------------------------------
+| Checkout Page
+|--------------------------------------------------------------------------
+*/
+
+.checkout-container {
+    max-width: 900px; /* Reduced max-width for better focus */
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.checkout-form-area, .checkout-summary-area {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.checkout-form-area h3, .checkout-summary-area h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--amber-600);
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group-inline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.order-items-list {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray-200);
+    padding-bottom: 1rem;
+}
+
+.checkout-order-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px dashed var(--gray-100);
+}
+
+.checkout-order-item:first-child {
+    border-top: none;
+}
+
+.order-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--amber-700);
+    padding-top: 1rem;
+}
+/*
+|-------------------------------------------------------------------------- 
+| Contact Page Styling 
+|-------------------------------------------------------------------------- 
+*/
+
+.contact-area {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+    
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 2fr ; 
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.contact-form {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-form h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--amber-600);
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--gray-700);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--amber-600);
+    box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.2);
+}
+
+.form-btn {
+    background: var(--amber-600);
+    color: var(--white);
+    padding: 0.85rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.form-btn:hover {
+    background: var(--amber-700);
+    transform: scale(1.02);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* Footer Styles */
+/* --- Footer Styling --- */
+
+.footer {
+    /* Use the primary color for a consistent, professional look */
+    background-color: var(--primary-color); 
+    color: var(--text-color-light); /* White text */
+    padding: 40px 20px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Space between columns */
+    flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+    padding-bottom: 20px;
+}
+
+.footer-column {
+    flex: 1; /* Distribute space evenly */
+    min-width: 200px; /* Ensures columns don't get too narrow */
+}
+
+/* --- Column Headings --- */
+
+.footer-column h3,
+.footer-column h4 {
+    color: var(--secondary-color); /* Teal color for headings */
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* --- Links and Lists --- */
+
+.footer-column p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    color: var(--text-color-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    transition: color 0.3s, opacity 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--secondary-color); /* Highlight links on hover */
+    opacity: 1;
+}
+
+/* --- Footer Bottom (Copyright) --- */
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 20px;
+    /* Create a visual separation line */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); 
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* --- Mobile Responsiveness --- */
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .footer-column {
+        min-width: 100%; /* Full width on mobile */
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-column:last-of-type {
+        border-bottom: none;
+    }
+}
+/*
+|--------------------------------------------------------------------------
+| Responsive Design
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1024px) {
+    .single-product-content {
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    .single-product-details h1 {
+        font-size: 2rem;
+    }
+    .single-product-image {
+        max-height: 24rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Navigation */
+    .hero {
+        height: 40vh;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero p {
+        font-size: 1.25rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    /* Single Product */
+    .single-product-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .single-product-image {
+        height: 20rem;
+    }
+
+    /* Cart */
+    .cart-item {
+        grid-template-columns: 1fr; /* Stack items vertically */
+        text-align: center;
+    }
+    .cart-item-details {
+        align-items: center;
+    }
+    .cart-item-image {
+        margin: 0 auto;
+    }
+    .cart-item-subtotal {
+        align-items: center;
+        text-align: center;
+    }
+    .quantity-controls {
+        margin: 0.5rem auto 0;
+    }
+    
+    /* Checkout */
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+    .btn btn-primary{
+        margin-top: 1.5rem; padding: 1rem; font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 2rem 1rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+    .products-grid, .home-products {
+        grid-template-columns: 1fr;
+    }
+    .single-product-image {
+        height: 15rem;
+    }
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.product-title {
+    margin: 10px 0;
+}
+
+.product-price {
+    font-weight: bold;
+}
+
+.category-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.category-title {
+    margin: 10px 0;
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+
+\\this my 
+.categories-section {
+  padding: 50px 0;
+  background: #fafafa;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  font-weight: bold;
+  color: #333;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.category-card {
+  text-align: center;
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: scale(1.05);
+}
+
+.category-card img {
+  width: 100%;
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.product-section {
+  margin-top: 50px;
+}
+
+.product-title {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: scale(1.03);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.product-card h4 {
+  margin: 10px 0;
+  color: #333;
+}
+
+.price {
+  font-weight: bold;
+  color: #e67e22;
+}
+
+.rating {
+  color: #f1c40f;
+  margin: 5px 0;
+}
+
+
+
+
+/*cart page css*/
+/* --- Responsiveness: Mobile/Tablet View (Max width 768px) --- */
+@media screen and (max-width: 768px) {
+    
+    /* 1. Hide the standard table headers */
+    .cart-table thead {
+        display: none;
+    }
+    
+    /* 2. Make the table body rows act like blocks/cards */
+    .cart-table, 
+    .cart-table tbody, 
+    .cart-table tr {
+        display: block;
+        width: 100%;
+    }
+    
+    /* Give each product a visible border to separate it from the next product */
+    .cart-table tr {
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--gray-600);
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    /* 3. Make each table data cell (td) act like a block, showing its header */
+    .cart-table td {
+        /* Reset table row styles */
+        border: none;
+        position: relative;
+        padding-left: 50%; /* Space for the custom label */
+        text-align: right;
+    }
+    
+    /* 4. Use the data-label attribute to display the column name */
+    .cart-table td::before {
+        /* This is crucial: Pulls the column name from the HTML (see note below) */
+        content: attr(data-label);
+        position: absolute;
+        left: 0.5rem;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 600;
+        color: var(--gray-300);
+    }
+    
+    /* Specific adjustment for the Action button row */
+    .cart-table td.col-action {
+        text-align: center;
+        padding-left: 0.5rem;
+        margin-top: 1rem;
+        border-top: 1px dashed var(--gray-600);
+    }
+    
+    .cart-table td.col-action::before {
+        content: none; /* Hide the label for the action button */
+    }
+
+    /* Adjust Total alignment */
+    .cart-footer {
+        max-width: 100%;
+        text-align: center;
+        margin: 2rem 0;
+ 
+   }
+
+
+   /* --- General Page Structure & Bootstrap Override --- */
+
+.cart-section {
+    padding: 2rem 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Ensure table cells don't wrap utility classes */
+.table td {
+    vertical-align: middle;
+}
+
+/* Custom styling for the quantity input within the table */
+.table td .form-control-sm {
+    padding: 0.25rem 0.5rem;
+    height: auto;
+    border-radius: 0.2rem;
+}
+
+/* Ensure the total/checkout bar is easily readable */
+.d-flex.justify-content-end.mt-4 {
+    flex-wrap: wrap; /* Allows the total and button to wrap on small screens */
+    gap: 1rem;
+    justify-content: center !important; /* Center content on small screens */
+}
+
+.d-flex.justify-content-end.mt-4 .ms-4 {
+    margin-left: 0 !important; /* Remove large margin on mobile */
+}
+
+/* Total section display adjustments */
+.d-flex.justify-content-end.mt-4 h4 {
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* --- 🌟 The Responsive Table Transformation 🌟 --- */
+
+@media screen and (max-width: 768px) {
+    
+    /* 1. Hide the standard Bootstrap table headers */
+    .table thead {
+        display: none;
+    }
+    
+    /* 2. Make table components display vertically */
+    .table, 
+    .table tbody, 
+    .table tr, 
+    .table td {
+        display: block;
+        width: 100%;
+        padding: 0;
+    }
+    
+    /* Style each row (product) as a card for clear separation */
+    .table tr {
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--bs-gray-400, #ced4da);
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    
+    /* 3. Style table cells to act as key/value pairs */
+    .table td {
+        /* Reset vertical padding and alignment */
+        padding: 0.75rem 1rem;
+        border: none;
+        text-align: right;
+        position: relative;
+    }
+    
+    /* Add a custom label using the ::before pseudo-element */
+    .table td::before {
+        content: attr(data-label); /* Requires adding data-label in HTML! */
+        position: absolute;
+        left: 1rem;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        color: var(--bs-dark, #212529);
+    }
+    
+    /* Remove label for the action button column */
+    .table td:last-child::before {
+        content: none;
+    }
+
+    /* Style for Quantity cell */
+    .table td:nth-child(3) {
+        /* Center the form elements inside the cell */
+        text-align: center; 
+    }
+
+    .table td:nth-child(3) .d-inline-flex {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    /* Style for the Total/Checkout bar on small screens */
+    .d-flex.justify-content-end.mt-4 {
+        /* Stack the Total and Button */
+        flex-direction: column; 
+        align-items: center !important;
+        text-align: center;
+    }
+    
+    .d-flex.justify-content-end.mt-4 h4 {
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    .d-flex.justify-content-end.mt-4 .btn-lg {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+}
