@@ -4,8 +4,8 @@
 
 @section('content')
 
-<div class="hero" style="padding: 2rem 0;">
-    <div class="hero-content" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+<div class="hero">
+    <div class="hero-content">
         <div>
             <h1>{{ $product->name }}</h1>
             <p>Choose your preferred option</p>

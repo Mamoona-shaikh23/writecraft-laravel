@@ -29,6 +29,7 @@ Route::post('/product/{productId}/review', [ShopController::class, 'submitReview
 // Cart Routes
 Route::get('/cart', [ShopController::class, 'cart'])->name('cart.index'); 
 Route::get('/checkout', [ShopController::class, 'checkout'])->name('checkout.index'); 
+Route::post('/checkout', [ShopController::class, 'processCheckout'])->name('checkout.process');
 Route::post('/cart/add/{id}', [ShopController::class, 'addToCart'])->name('cart.add');
 Route::post('/cart/update', [ShopController::class, 'updateCart'])->name('cart.update');
 Route::post('/cart/remove', [ShopController::class, 'removeFromCart'])->name('cart.remove');
@@ -43,8 +44,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('products', AdminProductController::class); // Changed to ProductController
     // Route::resource('varieties', VarietyController::class);
 });
-
-require __DIR__.'/auth.php';
 
 // Fallback route for storage files if symlink is missing
 Route::get('storage/{path}', function ($path) {

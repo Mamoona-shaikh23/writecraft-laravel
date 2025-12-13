@@ -196,8 +196,14 @@ class ShopController extends Controller
             'is_active' => true
         ];
 
-        $reviews = $this->getReviewsForProduct($id);
-        return view('single_product', compact('product', 'variety', 'reviews'));
+        // If $product is an Eloquent model, load approved recent reviews from DB
+        if ($product instanceof Product) {
+            $reviews = $product->reviews()->approved()->recent()->get();
+        } else {
+            $reviews = $this->getReviewsForProduct($id);
+        }
+
+        return view('single-product', compact('product', 'variety', 'reviews'));
     }
 
     /**
@@ -381,6 +387,32 @@ class ShopController extends Controller
         return view('checkout', compact('cartItems', 'total'));
     }
 
+    /**
+     * Process the checkout submission (AJAX ).
+     */
+    public function processCheckout(Request $request)
+    {
+        // Minimal validation (expand as needed)
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'address' => 'required|string|max:1000',
+            'city' => 'required|string|max:255',
+            'zip' => 'required|string|max:50',
+        ]);
+
+        // In a real app you'd create an Order record, process payment, send emails, etc.
+        // For now we'll clear the cart and return success.
+        session()->forget('cart');
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json(['status' => 'success', 'message' => 'Order placed successfully!']);
+        }
+
+        Session::flash('success', 'Order placed successfully!');
+        return redirect()->route('home');
+    }
+
     private function calculateTotal($cartItems)
     {
         return array_sum(array_map(fn($item) => $item['price'] * $item['quantity'], $cartItems));
@@ -434,9 +466,10 @@ class ShopController extends Controller
     }
     public function search(Request $request)
     {
-        $query = $request->input('query');
-        
-        if (!$query || strlen($query) < 2) {
+        $query = trim((string) $request->input('query'));
+
+        // Allow single-character searches (e.g., 'p') but ignore empty queries
+        if ($query === '' || strlen($query) < 1) {
             return response()->json([]);
         }
 

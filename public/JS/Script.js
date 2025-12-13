@@ -115,9 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
 });
 
-// Find a product's base data for the cart simulation
-// NOTE: In a real MPA, the Laravel controller would handle this lookup.
-// This function exists only to provide a name/price for the localStorage cart array.
 function findProductData(id) {
     // Since we removed all product data, we use a placeholder or check the DOM.
     // Assuming the product page has the necessary details via Blade templates.
