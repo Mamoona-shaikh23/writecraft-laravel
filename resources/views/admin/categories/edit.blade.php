@@ -33,8 +33,8 @@
 
         <div class="form-group">
             <label for="image">Category Image</label>
-            <div style="margin-bottom: 1rem;">
-                <img id="image-preview" src="{{ $category->image ? asset($category->image) : '#' }}" alt="Preview" style="{{ $category->image ? '' : 'display: none;' }} max-width: 200px; border-radius: 5px; border: 1px solid #ddd;">
+            <div class="admin-margin-bottom">
+                <img id="image-preview" src="{{ $category->image ? asset($category->image) : '#' }}" alt="Preview" class="admin-image-preview-edit" style="{{ $category->image ? '' : 'display: none;' }}">
             </div>
             <input type="file" id="image" name="image" class="form-control" accept="image/*" onchange="previewImage(this)">
             <small style="color: #7f8c8d;">Leave empty to keep current image</small>
@@ -73,7 +73,7 @@
         </button>
     </form>
 
-    <form id="delete-form" action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" style="display: none;">
+    <form id="delete-form" action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="admin-display-none">
         @csrf
         @method('DELETE')
     </form>

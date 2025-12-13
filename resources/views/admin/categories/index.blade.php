@@ -30,7 +30,7 @@
                         <a href="{{ route('admin.categories.edit', $category->id) }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-edit"></i> Edit
                         </a>
-                        <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" style="display: inline-block;" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                        <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="admin-display-inline-block" onsubmit="return confirm('Are you sure you want to delete this category?');">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm">

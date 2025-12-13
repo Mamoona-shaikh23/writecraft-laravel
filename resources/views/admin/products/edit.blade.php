@@ -56,8 +56,8 @@
 
         <div class="form-group">
             <label for="image">Product Image</label>
-            <div style="margin-bottom: 1rem;">
-                <img id="image-preview" src="{{ $product->image ? asset($product->image) : '#' }}" alt="Preview" style="{{ $product->image ? '' : 'display: none;' }} max-width: 200px; border-radius: 5px; border: 1px solid #ddd;">
+            <div class="admin-margin-bottom">
+                <img id="image-preview" src="{{ $product->image ? asset($product->image) : '#' }}" alt="Preview" class="admin-image-preview-edit" style="{{ $product->image ? '' : 'display: none;' }}">
             </div>
             <input type="file" id="image" name="image" class="form-control" accept="image/*" onchange="previewImage(this)">
             <small style="color: #7f8c8d;">Leave empty to keep current image</small>
@@ -96,7 +96,7 @@
         </button>
     </form>
 
-    <form id="delete-form" action="{{ route('admin.products.destroy', $product->id) }}" method="POST" style="display: none;">
+    <form id="delete-form" action="{{ route('admin.products.destroy', $product->id) }}" method="POST" class="admin-display-none">
         @csrf
         @method('DELETE')
     </form>

@@ -56,7 +56,7 @@
         <div class="form-group">
             <label for="image">Product Image</label>
             <input type="file" id="image" name="image" class="form-control" accept="image/*" onchange="previewImage(this)">
-            <img id="image-preview" src="#" alt="Preview" style="display: none; margin-top: 10px; max-width: 200px; border-radius: 5px; border: 1px solid #ddd;">
+            <img id="image-preview" src="#" alt="Preview" class="admin-image-preview">
             @error('image')
                 <small style="color: #e74c3c;">{{ $message }}</small>
             @enderror

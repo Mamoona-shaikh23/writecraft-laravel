@@ -32,7 +32,7 @@
                         <a href="{{ route('admin.products.edit', $product->id) }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-edit"></i> Edit
                         </a>
-                        <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" style="display: inline-block;" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                        <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" class="admin-display-inline-block" onsubmit="return confirm('Are you sure you want to delete this product?');">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm">
