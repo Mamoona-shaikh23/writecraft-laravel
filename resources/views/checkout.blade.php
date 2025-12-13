@@ -55,8 +55,52 @@
 </div>
                 </div>
                 
-                <button type="submit" class="btn btn-primary" >Place Order</button>
+                <button type="submit" class="btn btn-primary" id="place-order-btn">Place Order</button>
             </form>
+            <div id="checkout-success" style="display:none; margin-top:1rem;" class="alert alert-success">Order placed successfully!</div>
+            <script>
+                document.addEventListener('DOMContentLoaded', function(){
+                    const form = document.getElementById('checkout-form');
+                    const btn = document.getElementById('place-order-btn');
+                    const successBox = document.getElementById('checkout-success');
+
+                    form.addEventListener('submit', function(e){
+                        e.preventDefault();
+                        btn.disabled = true;
+                        btn.textContent = 'Placing order...';
+
+                        const data = new FormData(form);
+                        // Add CSRF token (meta or hidden input)
+                        const token = document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').getAttribute('content') : document.querySelector('input[name="_token"]').value;
+
+                        fetch('{{ route('checkout.process') }}', {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': token,
+                                'Accept': 'application/json'
+                            },
+                            body: data
+                        }).then(r => r.json())
+                        .then(json => {
+                            if (json && json.status === 'success') {
+                                successBox.style.display = 'block';
+                                successBox.textContent = json.message || 'Order placed successfully!';
+                                // Optionally redirect after short delay
+                                setTimeout(() => { window.location = '{{ route('home') }}'; }, 1500);
+                            } else {
+                                alert('There was a problem placing your order.');
+                                btn.disabled = false;
+                                btn.textContent = 'Place Order';
+                            }
+                        }).catch(err => {
+                            console.error(err);
+                            alert('Server error, try again.');
+                            btn.disabled = false;
+                            btn.textContent = 'Place Order';
+                        });
+                    });
+                });
+            </script>
         </div>
 
         

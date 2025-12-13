@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -13,6 +14,23 @@ class CategoryController extends Controller
     {
         $categories = Category::withProductCount()->oldest()->get();
         return view('admin.categories.index', compact('categories'));
+    }
+
+    /**
+     * Generate a unique slug.
+     */
+    private function makeUniqueSlug(string $baseSlug, int $ignoreId = null): string
+    {
+        $slug = $baseSlug;
+        $i = 1;
+
+        while (Category::where('slug', $slug)->when($ignoreId, function ($q) use ($ignoreId) {
+            return $q->where('id', '!=', $ignoreId);
+        })->exists()) {
+            $slug = $baseSlug . '-' . $i++;
+        }
+
+        return $slug;
     }
 
     public function create()
@@ -30,7 +48,8 @@ class CategoryController extends Controller
         ]);
 
         // Generate slug from name
-        $validated['slug'] = Str::slug($validated['name']);
+        $slug = Str::slug($validated['name']);
+        $validated['slug'] = $this->makeUniqueSlug($slug);
 
         // Handle image upload
         if ($request->hasFile('image')) {
@@ -68,7 +87,9 @@ class CategoryController extends Controller
 
         // Update slug if name changed
         if ($category->name !== $validated['name']) {
-            $validated['slug'] = Str::slug($validated['name']);
+            $slug = Str::slug($validated['name']);
+            // Ensure slug unique, ignore current category id
+            $validated['slug'] = $this->makeUniqueSlug($slug, $category->id);
         }
 
         // Handle image upload
